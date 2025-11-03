@@ -1,0 +1,454 @@
+  [1m[35mSQL (0.3ms)[0m  [1m[35mSET search_path TO public /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (365.8ms)[0m  [1m[35mCREATE DATABASE "connectorai_transcript_development" ENCODING = 'unicode' /*application='ConnectoraiTranscript'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (221.1ms)[0m  [1m[35mCREATE DATABASE "connectorai_transcript_test" ENCODING = 'unicode' /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (16.1ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (4.6ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (0.5ms)[0m  [1m[34mSELECT pg_try_advisory_lock(768338042592429225) /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (1.2ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2025-11-03 09:58:10.949887', '2025-11-03 09:58:10.949890') RETURNING "key" /*application='ConnectoraiTranscript'*/[0m
+Migrating to CreateTranscripts (20251103095800)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (8.6ms)[0m  [1m[35mCREATE TABLE "transcripts" ("id" bigserial primary key, "content" text, "summary" text, "language" character varying, "duration_ms" integer, "status" integer, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.8ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20251103095800') RETURNING "version" /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (0.5ms)[0m  [1m[34mSELECT pg_advisory_unlock(768338042592429225) /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+Started GET "/" for ::1 at 2025-11-03 15:45:23 +0530
+  [1m[36mActiveRecord::SchemaMigration Load (1.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+Processing by TranscriptionsController#index as HTML
+Completed 500 Internal Server Error in 1096ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+ArgumentError (wrong number of arguments (given 0, expected 1..2)):
+  
+app/models/transcript.rb:3:in '<class:Transcript>'
+app/models/transcript.rb:1:in '<main>'
+app/controllers/transcriptions_controller.rb:5:in 'TranscriptionsController#index'
+Started GET "/favicon.ico" for ::1 at 2025-11-03 15:45:26 +0530
+  
+ActionController::RoutingError (No route matches [GET] "/favicon.ico"):
+  
+Started GET "/" for ::1 at 2025-11-03 15:48:05 +0530
+  [1m[36mActiveRecord::SchemaMigration Load (0.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+Processing by TranscriptionsController#index as HTML
+Completed 500 Internal Server Error in 836ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+NameError (undefined local variable or method 'status' for class Transcript):
+  
+app/models/transcript.rb:3:in '<class:Transcript>'
+app/models/transcript.rb:1:in '<main>'
+app/controllers/transcriptions_controller.rb:5:in 'TranscriptionsController#index'
+  [1m[36mActiveRecord::SchemaMigration Load (1.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.8ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (290.1ms)[0m  [1m[35mDROP DATABASE IF EXISTS "connectorai_transcript_development" /*application='ConnectoraiTranscript'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (114.5ms)[0m  [1m[35mDROP DATABASE IF EXISTS "connectorai_transcript_test" /*application='ConnectoraiTranscript'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (202.2ms)[0m  [1m[35mCREATE DATABASE "connectorai_transcript_development" ENCODING = 'unicode' /*application='ConnectoraiTranscript'*/[0m
+  [1m[35mSQL (0.5ms)[0m  [1m[35mSET search_path TO public /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (209.2ms)[0m  [1m[35mCREATE DATABASE "connectorai_transcript_test" ENCODING = 'unicode' /*application='ConnectoraiTranscript'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (370.2ms)[0m  [1m[35mDROP DATABASE IF EXISTS "connectorai_transcript_development" /*application='ConnectoraiTranscript'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (120.5ms)[0m  [1m[35mDROP DATABASE IF EXISTS "connectorai_transcript_test" /*application='ConnectoraiTranscript'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (341.6ms)[0m  [1m[35mCREATE DATABASE "connectorai_transcript_development" ENCODING = 'unicode' /*application='ConnectoraiTranscript'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (334.9ms)[0m  [1m[35mCREATE DATABASE "connectorai_transcript_test" ENCODING = 'unicode' /*application='ConnectoraiTranscript'*/[0m
+  [1m[35mSQL (0.8ms)[0m  [1m[35mCREATE EXTENSION IF NOT EXISTS "plpgsql" SCHEMA pg_catalog /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mDROP TABLE IF EXISTS "transcripts" CASCADE /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (5.8ms)[0m  [1m[35mCREATE TABLE "transcripts" ("id" bigserial primary key, "content" text, "summary" text, "language" character varying, "duration_ms" integer, "status" integer, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (2.7ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (0.9ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20251103095800) /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (2.8ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.8ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.9ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2025-11-03 10:22:48.305832', '2025-11-03 10:22:48.305835') RETURNING "key" /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'schema_sha1' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.7ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', '1aa994c9a1a7a8f0ef0d3a5627cd6c02c6f91e55', '2025-11-03 10:22:48.313557', '2025-11-03 10:22:48.313560') RETURNING "key" /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_try_advisory_lock(768338042592429225) /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_advisory_unlock(768338042592429225) /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+Started GET "/" for ::1 at 2025-11-03 15:54:43 +0530
+  [1m[36mActiveRecord::SchemaMigration Load (0.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+Processing by TranscriptionsController#index as HTML
+Completed 500 Internal Server Error in 908ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+ArgumentError (wrong number of arguments (given 0, expected 1..2)):
+  
+app/models/transcript.rb:3:in '<class:Transcript>'
+app/models/transcript.rb:1:in '<main>'
+app/controllers/transcriptions_controller.rb:5:in 'TranscriptionsController#index'
+Started GET "/" for ::1 at 2025-11-03 15:55:51 +0530
+  [1m[36mActiveRecord::SchemaMigration Load (1.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+Processing by TranscriptionsController#index as HTML
+Completed 500 Internal Server Error in 879ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+ArgumentError (wrong number of arguments (given 0, expected 1..2)):
+  
+app/models/transcript.rb:3:in '<class:Transcript>'
+app/models/transcript.rb:1:in '<main>'
+app/controllers/transcriptions_controller.rb:5:in 'TranscriptionsController#index'
+  [1m[36mActiveRecord::SchemaMigration Load (0.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.8ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (431.9ms)[0m  [1m[35mDROP DATABASE IF EXISTS "connectorai_transcript_development" /*application='ConnectoraiTranscript'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (119.4ms)[0m  [1m[35mDROP DATABASE IF EXISTS "connectorai_transcript_test" /*application='ConnectoraiTranscript'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (204.3ms)[0m  [1m[35mCREATE DATABASE "connectorai_transcript_development" ENCODING = 'unicode' /*application='ConnectoraiTranscript'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (206.7ms)[0m  [1m[35mCREATE DATABASE "connectorai_transcript_test" ENCODING = 'unicode' /*application='ConnectoraiTranscript'*/[0m
+  [1m[35mSQL (0.4ms)[0m  [1m[35mCREATE EXTENSION IF NOT EXISTS "plpgsql" SCHEMA pg_catalog /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mDROP TABLE IF EXISTS "transcripts" CASCADE /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (5.0ms)[0m  [1m[35mCREATE TABLE "transcripts" ("id" bigserial primary key, "content" text, "summary" text, "language" character varying, "duration_ms" integer, "status" integer, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (2.6ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20251103095800) /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (2.8ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.8ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (1.0ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2025-11-03 10:27:37.195726', '2025-11-03 10:27:37.195730') RETURNING "key" /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'schema_sha1' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.7ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', '1aa994c9a1a7a8f0ef0d3a5627cd6c02c6f91e55', '2025-11-03 10:27:37.203137', '2025-11-03 10:27:37.203139') RETURNING "key" /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_try_advisory_lock(768338042592429225) /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_advisory_unlock(768338042592429225) /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+Started GET "/" for ::1 at 2025-11-03 15:58:32 +0530
+  [1m[36mActiveRecord::SchemaMigration Load (0.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+Processing by TranscriptionsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering transcriptions/index.html.erb within layouts/application
+  Rendered transcriptions/index.html.erb within layouts/application (Duration: 2.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 37.8ms | GC: 0.0ms)
+Completed 200 OK in 1121ms (Views: 53.6ms | ActiveRecord: 9.2ms (0 queries, 0 cached) | GC: 0.5ms)
+
+
+Started GET "/transcriptions/index.html.erb" for ::1 at 2025-11-03 15:59:41 +0530
+  
+ActionController::RoutingError (No route matches [GET] "/transcriptions/index.html.erb"):
+  
+Started GET "/index.html.erb" for ::1 at 2025-11-03 15:59:58 +0530
+  
+ActionController::RoutingError (No route matches [GET] "/index.html.erb"):
+  
+Started GET "/" for ::1 at 2025-11-03 16:00:14 +0530
+Processing by TranscriptionsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering transcriptions/index.html.erb within layouts/application
+  Rendered transcriptions/index.html.erb within layouts/application (Duration: 2.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.0ms | GC: 0.0ms)
+Completed 200 OK in 697ms (Views: 10.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2025-11-03 16:09:46 +0530
+Processing by TranscriptionsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering transcriptions/index.html.erb within layouts/application
+  Rendered transcriptions/index.html.erb within layouts/application (Duration: 1.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.5ms | GC: 0.0ms)
+Completed 200 OK in 857ms (Views: 7.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2025-11-03 16:13:15 +0530
+Processing by TranscriptionsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering transcriptions/index.html.erb within layouts/application
+  Rendered transcriptions/index.html.erb within layouts/application (Duration: 3.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 14.1ms | GC: 0.0ms)
+Completed 200 OK in 704ms (Views: 19.4ms | ActiveRecord: 5.8ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/transcriptions" for ::1 at 2025-11-03 16:13:32 +0530
+Processing by TranscriptionsController#create as */*
+  Parameters: {"transcript" => {"content" => "hi hello how are you ", "language" => "en", "duration_ms" => 7090}, "transcription" => {"transcript" => {"content" => "hi hello how are you ", "language" => "en", "duration_ms" => 7090}}}
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTranscript Create (42.9ms)[0m  [1m[32mINSERT INTO "transcripts" ("content", "summary", "language", "duration_ms", "status", "created_at", "updated_at") VALUES ('hi hello how are you ', NULL, 'en', 7090, NULL, '2025-11-03 10:43:32.985201', '2025-11-03 10:43:32.985201') RETURNING "id" /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mCOMMIT /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+  [1m[36mTranscript Update (8.3ms)[0m  [1m[33mUPDATE "transcripts" SET "summary" = 'hi hello how are you ', "status" = NULL, "updated_at" = '2025-11-03 10:43:33.055536' WHERE "transcripts"."id" = 1 /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+Completed 201 Created in 770ms (Views: 0.2ms | ActiveRecord: 58.2ms (2 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/" for ::1 at 2025-11-03 16:13:52 +0530
+Processing by TranscriptionsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering transcriptions/index.html.erb within layouts/application
+  Rendered transcriptions/index.html.erb within layouts/application (Duration: 2.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.2ms | GC: 0.0ms)
+Completed 200 OK in 791ms (Views: 12.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  [1m[36mTranscript Load (0.8ms)[0m  [1m[34mSELECT "transcripts".* FROM "transcripts" ORDER BY "transcripts"."id" DESC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+Started GET "/" for ::1 at 2025-11-03 16:27:20 +0530
+  [1m[36mActiveRecord::SchemaMigration Load (1.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+Processing by TranscriptionsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering transcriptions/index.html.erb within layouts/application
+  Rendered transcriptions/index.html.erb within layouts/application (Duration: 43.5ms | GC: 0.5ms)
+  Rendered layout layouts/application.html.erb (Duration: 95.9ms | GC: 0.6ms)
+Completed 200 OK in 1260ms (Views: 112.7ms | ActiveRecord: 8.4ms (0 queries, 0 cached) | GC: 0.6ms)
+
+
+Started POST "/transcriptions" for ::1 at 2025-11-03 16:27:42 +0530
+Processing by TranscriptionsController#create as */*
+  Parameters: {"transcript" => {"content" => "beyhadhun how are you ", "language" => "en", "duration_ms" => 9509}, "transcription" => {"transcript" => {"content" => "beyhadhun how are you ", "language" => "en", "duration_ms" => 9509}}}
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTranscript Create (6.2ms)[0m  [1m[32mINSERT INTO "transcripts" ("content", "summary", "language", "duration_ms", "status", "created_at", "updated_at") VALUES ('beyhadhun how are you ', NULL, 'en', 9509, NULL, '2025-11-03 10:57:43.653080', '2025-11-03 10:57:43.653080') RETURNING "id" /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (61.6ms)[0m  [1m[35mCOMMIT /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+  [1m[36mTranscript Update (5.3ms)[0m  [1m[33mUPDATE "transcripts" SET "summary" = 'beyhadhun how are you ', "status" = NULL, "updated_at" = '2025-11-03 10:57:43.886252' WHERE "transcripts"."id" = 2 /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mCOMMIT /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+Completed 201 Created in 870ms (Views: 0.2ms | ActiveRecord: 80.1ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/transcriptions" for ::1 at 2025-11-03 16:27:58 +0530
+Processing by TranscriptionsController#create as */*
+  Parameters: {"transcript" => {"content" => "hi this is Sachin Jadhav how are you ", "language" => "en", "duration_ms" => 6448}, "transcription" => {"transcript" => {"content" => "hi this is Sachin Jadhav how are you ", "language" => "en", "duration_ms" => 6448}}}
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTranscript Create (4.3ms)[0m  [1m[32mINSERT INTO "transcripts" ("content", "summary", "language", "duration_ms", "status", "created_at", "updated_at") VALUES ('hi this is Sachin Jadhav how are you ', NULL, 'en', 6448, NULL, '2025-11-03 10:57:59.400909', '2025-11-03 10:57:59.400909') RETURNING "id" /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (33.7ms)[0m  [1m[35mCOMMIT /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+  [1m[36mTranscript Update (5.4ms)[0m  [1m[33mUPDATE "transcripts" SET "summary" = 'hi this is Sachin Jadhav how are you ', "status" = NULL, "updated_at" = '2025-11-03 10:57:59.449911' WHERE "transcripts"."id" = 3 /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (3.3ms)[0m  [1m[35mCOMMIT /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+Completed 201 Created in 753ms (Views: 0.2ms | ActiveRecord: 47.1ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_try_advisory_lock(768338042592429225) /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_advisory_unlock(768338042592429225) /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mTranscript Count (103.6ms)[0m  [1m[34mSELECT COUNT(*) FROM "transcripts" /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.7ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.5ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (157.0ms)[0m  [1m[35mDROP DATABASE IF EXISTS "connectorai_transcript_development" /*application='ConnectoraiTranscript'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (140.5ms)[0m  [1m[35mDROP DATABASE IF EXISTS "connectorai_transcript_test" /*application='ConnectoraiTranscript'*/[0m
+  [1m[35mSQL (0.3ms)[0m  [1m[35mSET search_path TO public /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (324.9ms)[0m  [1m[35mCREATE DATABASE "connectorai_transcript_development" ENCODING = 'unicode' /*application='ConnectoraiTranscript'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (218.3ms)[0m  [1m[35mCREATE DATABASE "connectorai_transcript_test" ENCODING = 'unicode' /*application='ConnectoraiTranscript'*/[0m
+  [1m[35mSQL (0.4ms)[0m  [1m[35mCREATE EXTENSION IF NOT EXISTS "plpgsql" SCHEMA pg_catalog /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "transcripts" CASCADE /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (5.2ms)[0m  [1m[35mCREATE TABLE "transcripts" ("id" bigserial primary key, "content" text, "summary" text, "language" character varying, "duration_ms" integer, "status" integer, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (2.8ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (0.9ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20251103095800) /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (3.0ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.8ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.9ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2025-11-03 11:18:05.999799', '2025-11-03 11:18:05.999803') RETURNING "key" /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'schema_sha1' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.6ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', '1aa994c9a1a7a8f0ef0d3a5627cd6c02c6f91e55', '2025-11-03 11:18:06.007549', '2025-11-03 11:18:06.007550') RETURNING "key" /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_try_advisory_lock(768338042592429225) /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_advisory_unlock(768338042592429225) /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mTranscript Count (107.5ms)[0m  [1m[34mSELECT COUNT(*) FROM "transcripts" /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.8ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (430.4ms)[0m  [1m[35mDROP DATABASE IF EXISTS "connectorai_transcript_test" /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (128.8ms)[0m  [1m[35mCREATE DATABASE "connectorai_transcript_test" ENCODING = 'unicode' /*application='ConnectoraiTranscript'*/[0m
+  [1m[35mSQL (189.0ms)[0m  [1m[35mCREATE EXTENSION IF NOT EXISTS "plpgsql" SCHEMA pg_catalog /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mDROP TABLE IF EXISTS "transcripts" CASCADE /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (6.5ms)[0m  [1m[35mCREATE TABLE "transcripts" ("id" bigserial primary key, "content" text, "summary" text, "language" character varying, "duration_ms" integer, "status" integer, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (2.9ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (1.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20251103095800) /*application='ConnectoraiTranscript'*/[0m
+  [1m[35m (3.2ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.9ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (1.3ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2025-11-03 11:19:53.386127', '2025-11-03 11:19:53.386132') RETURNING "key" /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Update (0.9ms)[0m  [1m[33mUPDATE "ar_internal_metadata" SET "value" = 'test', "updated_at" = '2025-11-03 11:19:53.394150' WHERE "ar_internal_metadata"."key" = 'environment' /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'schema_sha1' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.7ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', '1aa994c9a1a7a8f0ef0d3a5627cd6c02c6f91e55', '2025-11-03 11:19:53.401351', '2025-11-03 11:19:53.401354') RETURNING "key" /*application='ConnectoraiTranscript'*/[0m
+Started GET "/" for ::1 at 2025-11-03 16:55:28 +0530
+  [1m[36mActiveRecord::SchemaMigration Load (1.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+Processing by TranscriptionsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering transcriptions/index.html.erb within layouts/application
+  Rendered transcriptions/index.html.erb within layouts/application (Duration: 17.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 50.1ms | GC: 0.0ms)
+Completed 200 OK in 1140ms (Views: 66.8ms | ActiveRecord: 8.5ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/transcriptions" for ::1 at 2025-11-03 16:55:44 +0530
+Processing by TranscriptionsController#create as */*
+  Parameters: {"transcript" => {"content" => "hi there this is Sachin Jadhav completing assignment for connector year transcription ", "language" => "en", "duration_ms" => 10667}, "transcription" => {"transcript" => {"content" => "hi there this is Sachin Jadhav completing assignment for connector year transcription ", "language" => "en", "duration_ms" => 10667}}}
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTranscript Create (6.8ms)[0m  [1m[32mINSERT INTO "transcripts" ("content", "summary", "language", "duration_ms", "status", "created_at", "updated_at") VALUES ('hi there this is Sachin Jadhav completing assignment for connector year transcription ', NULL, 'en', 10667, NULL, '2025-11-03 11:25:45.097843', '2025-11-03 11:25:45.097843') RETURNING "id" /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (32.1ms)[0m  [1m[35mCOMMIT /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+  [1m[36mTranscript Update (5.3ms)[0m  [1m[33mUPDATE "transcripts" SET "summary" = 'hi there this is Sachin Jadhav completing assignment for connector year transcription ', "status" = NULL, "updated_at" = '2025-11-03 11:25:45.161483' WHERE "transcripts"."id" = 1 /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+Completed 201 Created in 844ms (Views: 0.2ms | ActiveRecord: 48.6ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2025-11-03 17:12:04 +0530
+  [1m[36mActiveRecord::SchemaMigration Load (1.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+Processing by TranscriptionsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering transcriptions/index.html.erb within layouts/application
+  Rendered transcriptions/index.html.erb within layouts/application (Duration: 20.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 52.3ms | GC: 0.0ms)
+Completed 200 OK in 1149ms (Views: 73.5ms | ActiveRecord: 7.2ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/transcriptions" for ::1 at 2025-11-03 17:12:23 +0530
+Processing by TranscriptionsController#create as */*
+  Parameters: {"transcript" => {"content" => "hi this is Sachin Yadav I am developing connector air transcription application ", "language" => "en", "duration_ms" => 14030}, "transcription" => {"transcript" => {"content" => "hi this is Sachin Yadav I am developing connector air transcription application ", "language" => "en", "duration_ms" => 14030}}}
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTranscript Create (5.9ms)[0m  [1m[32mINSERT INTO "transcripts" ("content", "summary", "language", "duration_ms", "status", "created_at", "updated_at") VALUES ('hi this is Sachin Yadav I am developing connector air transcription application ', NULL, 'en', 14030, NULL, '2025-11-03 11:42:24.676621', '2025-11-03 11:42:24.676621') RETURNING "id" /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mCOMMIT /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+  [1m[36mTranscript Update (5.5ms)[0m  [1m[33mUPDATE "transcripts" SET "summary" = 'hi this is Sachin Yadav I am developing connector air transcription application ', "status" = NULL, "updated_at" = '2025-11-03 11:42:24.824047' WHERE "transcripts"."id" = 2 /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+Completed 201 Created in 815ms (Views: 0.3ms | ActiveRecord: 18.2ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/transcriptions" for ::1 at 2025-11-03 17:23:21 +0530
+  [1m[36mActiveRecord::SchemaMigration Load (1.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ConnectoraiTranscript'*/[0m
+Processing by TranscriptionsController#create as */*
+  Parameters: {"transcript" => {"content" => "hi this is Sachin Jadhav I am completing assignment for connector transmission ", "language" => "en", "duration_ms" => 14904}, "transcription" => {"transcript" => {"content" => "hi this is Sachin Jadhav I am completing assignment for connector transmission ", "language" => "en", "duration_ms" => 14904}}}
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTranscript Create (8.3ms)[0m  [1m[32mINSERT INTO "transcripts" ("content", "summary", "language", "duration_ms", "status", "created_at", "updated_at") VALUES ('hi this is Sachin Jadhav I am completing assignment for connector transmission ', NULL, 'en', 14904, NULL, '2025-11-03 11:53:24.144309', '2025-11-03 11:53:24.144309') RETURNING "id" /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (1.5ms)[0m  [1m[35mCOMMIT /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+  [1m[36mTranscript Update (14.4ms)[0m  [1m[33mUPDATE "transcripts" SET "summary" = 'hi this is Sachin Jadhav I am completing assignment for connector transmission ', "status" = NULL, "updated_at" = '2025-11-03 11:53:24.179194' WHERE "transcripts"."id" = 3 /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mCOMMIT /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+Completed 201 Created in 1915ms (Views: 0.5ms | ActiveRecord: 48.7ms (2 queries, 0 cached) | GC: 1.3ms)
+
+
+  [1m[36mTranscript Count (140.8ms)[0m  [1m[34mSELECT COUNT(*) FROM "transcripts" /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mTranscript Load (0.7ms)[0m  [1m[34mSELECT "transcripts".* FROM "transcripts" /* loading for pp */ LIMIT 11 /*application='ConnectoraiTranscript'*/[0m
+Started POST "/transcriptions" for ::1 at 2025-11-03 17:24:48 +0530
+Processing by TranscriptionsController#create as */*
+  Parameters: {"transcript" => {"content" => "hi there I have completed my assignment ", "language" => "en", "duration_ms" => 9195}, "transcription" => {"transcript" => {"content" => "hi there I have completed my assignment ", "language" => "en", "duration_ms" => 9195}}}
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTranscript Create (10.2ms)[0m  [1m[32mINSERT INTO "transcripts" ("content", "summary", "language", "duration_ms", "status", "created_at", "updated_at") VALUES ('hi there I have completed my assignment ', NULL, 'en', 9195, NULL, '2025-11-03 11:54:49.450793', '2025-11-03 11:54:49.450793') RETURNING "id" /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+  [1m[36mTranscript Update (11.6ms)[0m  [1m[33mUPDATE "transcripts" SET "summary" = 'hi there I have completed my assignment ', "status" = NULL, "updated_at" = '2025-11-03 11:54:49.471771' WHERE "transcripts"."id" = 4 /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mCOMMIT /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+Completed 201 Created in 1094ms (Views: 0.2ms | ActiveRecord: 24.2ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2025-11-03 17:30:58 +0530
+Processing by TranscriptionsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering transcriptions/index.html.erb within layouts/application
+  Rendered transcriptions/index.html.erb within layouts/application (Duration: 34.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 56.5ms | GC: 0.0ms)
+Completed 200 OK in 1762ms (Views: 87.9ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/transcriptions" for ::1 at 2025-11-03 17:31:13 +0530
+Processing by TranscriptionsController#create as */*
+  Parameters: {"transcript" => {"content" => "hi this is Sachin I have been completing this assignment for testing ", "language" => "en", "duration_ms" => 8955}, "transcription" => {"transcript" => {"content" => "hi this is Sachin I have been completing this assignment for testing ", "language" => "en", "duration_ms" => 8955}}}
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTranscript Create (7.0ms)[0m  [1m[32mINSERT INTO "transcripts" ("content", "summary", "language", "duration_ms", "status", "created_at", "updated_at") VALUES ('hi this is Sachin I have been completing this assignment for testing ', NULL, 'en', 8955, NULL, '2025-11-03 12:01:15.546990', '2025-11-03 12:01:15.546990') RETURNING "id" /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:10:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+  [1m[36mTranscript Update (7.4ms)[0m  [1m[33mUPDATE "transcripts" SET "summary" = 'hi this is Sachin I have been completing this assignment for testing ', "status" = NULL, "updated_at" = '2025-11-03 12:01:15.792370' WHERE "transcripts"."id" = 5 /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+  [1m[36mTRANSACTION (1.3ms)[0m  [1m[35mCOMMIT /*action='create',application='ConnectoraiTranscript',controller='transcriptions'*/[0m
+  ↳ app/controllers/transcriptions_controller.rb:12:in 'TranscriptionsController#create'
+Completed 201 Created in 1678ms (Views: 0.2ms | ActiveRecord: 27.6ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+  [1m[36mTranscript Load (113.9ms)[0m  [1m[34mSELECT "transcripts".* FROM "transcripts" /* loading for pp */ LIMIT 11 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mTranscript Load (0.6ms)[0m  [1m[34mSELECT "transcripts".* FROM "transcripts" ORDER BY "transcripts"."id" DESC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mTranscript Load (0.9ms)[0m  [1m[34mSELECT "transcripts".* FROM "transcripts" ORDER BY "transcripts"."id" DESC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+  [1m[36mTranscript Load (0.6ms)[0m  [1m[34mSELECT "transcripts".* FROM "transcripts" ORDER BY "transcripts"."id" DESC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m
+Started GET "/" for ::1 at 2025-11-03 17:34:21 +0530
+Processing by TranscriptionsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering transcriptions/index.html.erb within layouts/application
+  Rendered transcriptions/index.html.erb within layouts/application (Duration: 4.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 23.3ms | GC: 0.0ms)
+Completed 200 OK in 1588ms (Views: 36.7ms | ActiveRecord: 6.6ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  [1m[36mTranscript Load (0.7ms)[0m  [1m[34mSELECT "transcripts".* FROM "transcripts" ORDER BY "transcripts"."id" DESC LIMIT 1 /*application='ConnectoraiTranscript'*/[0m

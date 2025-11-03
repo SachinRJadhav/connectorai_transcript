@@ -1,0 +1,79 @@
+body {
+  font-family: "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(120deg, #e3f2fd, #e1bee7);
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  margin: 0;
+  padding: 30px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2rem;
+  color: #4a148c;
+  margin-bottom: 30px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+#controls {
+  margin-bottom: 25px;
+}
+
+button {
+  background-color: #7e57c2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 0 10px;
+  transition: background 0.3s, transform 0.2s;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+button:hover:not(:disabled) {
+  background-color: #5e35b1;
+  transform: scale(1.05);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+h3 {
+  color: #6a1b9a;
+  margin-top: 20px;
+  text-align: center;
+}
+
+pre {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 15px;
+  width: 80%;
+  max-width: 700px;
+  font-size: 1rem;
+  line-height: 1.5;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  margin-bottom: 20px;
+}
+
+#summary {
+  background-color: #f3e5f5;
+}
+
+.app-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
